@@ -23,11 +23,28 @@
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Web",
     "description": "Vibe-code complete web apps in one sentence with your own Claude 5.5 / 5.2 API account. Preview in an isolated sandbox, iterate with version history & AI Auto-Fix, and download clean standalone HTML.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "VibeGen Free (BYOK)",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "VibeGen Hosted Pro Monthly",
+        "price": "9.00",
+        "priceCurrency": "USD",
+        "url": "https://buy.stripe.com/aFaaEY3gVeEhaji9wa5sA01"
+      },
+      {
+        "@type": "Offer",
+        "name": "VibeGen Hosted Pro Annual",
+        "price": "79.00",
+        "priceCurrency": "USD",
+        "url": "https://buy.stripe.com/28E28s2cR7bPcrq0ZE5sA02"
+      }
+    ]
   }
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -91,10 +108,10 @@
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
           GitHub
         </a>
-        <a href="#pricing"
+        <button type="button" onclick="openProModal('annual')"
            class="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 rounded-lg hover:bg-indigo-100 transition">
-          Plans &amp; support
-        </a>
+          ⚡ Upgrade to Pro
+        </button>
         <button onclick="showBuilder()" class="bg-indigo-600 text-white px-4 py-1.5 rounded-lg text-sm font-semibold hover:bg-indigo-700 transition shadow-sm">
           Start Building →
         </button>
@@ -236,19 +253,49 @@
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl border border-indigo-200 p-8 shadow-sm flex flex-col justify-between">
+        <div class="bg-white rounded-2xl border-2 border-indigo-500 p-8 shadow-md flex flex-col justify-between relative">
           <div>
-            <div class="text-xs font-bold text-indigo-500 uppercase tracking-widest mb-3">Hosted Pro · Early Access</div>
-            <h3 class="text-2xl font-bold mb-3">Zero-setup hosted builder</h3>
-            <p class="text-gray-600 text-sm mb-4">Want hosted Claude 5.5 / 5.2 generation without managing API keys, plus 1-click live hosting and Pro skill templates?</p>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Hosted Pro</div>
+              <span class="text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">Save 27% yearly</span>
+            </div>
+
+            <!-- Billing interval toggle -->
+            <div class="inline-flex items-center bg-gray-100 p-1 rounded-xl mb-4 w-full">
+              <button type="button" id="pricing-tab-monthly" onclick="selectProPlan('monthly')"
+                class="flex-1 text-xs font-semibold py-1.5 px-3 rounded-lg transition text-gray-600 hover:text-gray-900">
+                Monthly · $9/mo
+              </button>
+              <button type="button" id="pricing-tab-annual" onclick="selectProPlan('annual')"
+                class="flex-1 text-xs font-semibold py-1.5 px-3 rounded-lg transition bg-white text-indigo-700 shadow-sm">
+                Annual · $79/yr
+              </button>
+            </div>
+
+            <div class="flex items-baseline gap-2 mb-1">
+              <span id="pricing-pro-amount" class="text-4xl font-black text-gray-900">$79</span>
+              <span id="pricing-pro-interval" class="text-sm text-gray-500">/ year (~$6.58/mo)</span>
+            </div>
+            <p class="text-xs text-gray-500 mb-5">Claude 5.5 models, 6 Vibe Coding Skill Packs, iterative editing, 1-click AI Auto-Fix &amp; unlimited exports.</p>
+
             <ul class="space-y-2.5 mb-6 text-sm text-gray-600">
-              <li class="flex items-center gap-2"><span class="text-indigo-500 font-bold">→</span> Managed Claude API credits (no BYOK setup)</li>
-              <li class="flex items-center gap-2"><span class="text-indigo-500 font-bold">→</span> 1-click custom-domain publishing</li>
-              <li class="flex items-center gap-2"><span class="text-indigo-500 font-bold">→</span> White-label export &amp; priority support</li>
+              <li class="flex items-center gap-2"><span class="text-indigo-500 font-bold">✓</span> Managed Claude 5.5 / 5.2 API access (no BYOK required)</li>
+              <li class="flex items-center gap-2"><span class="text-indigo-500 font-bold">✓</span> All 6 Vibe Coding Skill Packs &amp; 1-click AI Auto-Fix</li>
+              <li class="flex items-center gap-2"><span class="text-indigo-500 font-bold">✓</span> Unlimited white-label HTML exports &amp; priority support</li>
             </ul>
-            <p class="text-xs text-gray-400 mb-6">Checkout is temporarily paused while Pro pricing and billing are finalized. The free BYOK builder above is live now.</p>
           </div>
-          <a href="https://github.com/ukdscheon-coder/vibegen/issues/new?title=VibeGen%20Pro%20Early%20Access" target="_blank" rel="noopener noreferrer" class="block text-center cta-gradient text-white font-bold py-3 rounded-xl hover:opacity-90 transition shadow-sm">Request Pro Early Access →</a>
+
+          <div class="space-y-2.5">
+            <a id="pricing-stripe-cta" href="https://buy.stripe.com/28E28s2cR7bPcrq0ZE5sA02" target="_blank" rel="noopener noreferrer"
+              class="block text-center cta-gradient text-white font-bold py-3 rounded-xl hover:opacity-90 transition shadow-sm">
+              Pay $79/yr with Stripe →
+            </a>
+            <a id="pricing-paypal-cta" href="https://www.paypal.com/ncp/payment/PLB-S85TCP56ZZMP" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2 text-center bg-[#FFC439] hover:bg-[#f5ba2e] text-[#003087] font-bold py-2.5 rounded-xl transition text-sm">
+              Pay $9 with PayPal
+            </a>
+            <p class="text-[11px] text-center text-gray-400">Instant checkout via Stripe (Monthly $9 / Annual $79) or PayPal ($9). Cancel anytime.</p>
+          </div>
         </div>
 
       </div>
@@ -325,6 +372,10 @@
           class="text-xs px-1.5 py-0.5 rounded text-gray-600 hover:bg-white hover:text-gray-900 disabled:opacity-35 disabled:cursor-not-allowed transition">↷</button>
       </div>
 
+      <button type="button" onclick="openProModal('annual')"
+        class="flex items-center gap-1 text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1.5 rounded-lg hover:bg-indigo-100 transition">
+        ⚡ Pro
+      </button>
       <button onclick="toggleKeyPanel()"
         class="flex items-center gap-1.5 text-xs border border-gray-200 px-3 py-1.5 rounded-lg text-gray-500 hover:text-gray-700 hover:border-gray-300 transition">
         🔑 <span id="key-status-label">Set API Key</span>
@@ -576,6 +627,78 @@
 <!-- ════════════════════════════════════════════
      JAVASCRIPT
 ════════════════════════════════════════════ -->
+<!-- ════════════════════════════════════════════
+     CHECKOUT SUCCESS BANNER
+════════════════════════════════════════════ -->
+<div id="checkout-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[70] w-[calc(100%-2rem)] max-w-lg bg-emerald-600 text-white rounded-2xl shadow-2xl px-5 py-4 flex items-start gap-3">
+  <div class="text-xl leading-none mt-0.5">🎉</div>
+  <div class="flex-1 text-sm">
+    <p class="font-bold">Welcome to VibeGen Hosted Pro!</p>
+    <p id="checkout-banner-detail" class="text-emerald-100 text-xs mt-1">Your payment succeeded. Check your email receipt for your Pro access confirmation.</p>
+  </div>
+  <button type="button" onclick="dismissCheckoutBanner()" aria-label="Dismiss checkout confirmation"
+    class="text-emerald-100 hover:text-white text-lg leading-none px-1">&times;</button>
+</div>
+
+<!-- ════════════════════════════════════════════
+     HOSTED PRO UPGRADE MODAL
+════════════════════════════════════════════ -->
+<div id="pro-modal" class="hidden fixed inset-0 z-[60] bg-gray-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+  onclick="if(event.target===this) closeProModal()" role="dialog" aria-modal="true" aria-labelledby="pro-modal-title">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-gray-100">
+    <div class="cta-gradient px-6 py-5 text-white flex items-start justify-between gap-4">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-widest text-indigo-200 mb-1">VibeGen Hosted Pro</div>
+        <h2 id="pro-modal-title" class="text-xl font-black">Upgrade for zero-setup AI Vibe Coding</h2>
+        <p class="text-xs text-indigo-100 mt-1">Claude 5.5 models, 6 Skill Packs, 1-click AI Auto-Fix &amp; unlimited exports.</p>
+      </div>
+      <button type="button" onclick="closeProModal()" aria-label="Close upgrade modal"
+        class="text-indigo-200 hover:text-white text-2xl leading-none">&times;</button>
+    </div>
+
+    <div class="p-6 space-y-5">
+      <!-- Plan cards -->
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" id="modal-plan-monthly" onclick="selectProPlan('monthly')"
+          class="text-left p-4 rounded-xl border-2 border-gray-200 hover:border-indigo-300 transition">
+          <div class="text-xs font-semibold text-gray-500">Monthly</div>
+          <div class="text-2xl font-black text-gray-900 mt-1">$9<span class="text-xs font-medium text-gray-500">/mo</span></div>
+          <div class="text-[11px] text-gray-400 mt-1">Flexible · Cancel anytime</div>
+        </button>
+
+        <button type="button" id="modal-plan-annual" onclick="selectProPlan('annual')"
+          class="text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 transition relative">
+          <span class="absolute -top-2.5 right-3 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">SAVE 27%</span>
+          <div class="text-xs font-semibold text-indigo-700">Annual</div>
+          <div class="text-2xl font-black text-gray-900 mt-1">$79<span class="text-xs font-medium text-gray-500">/yr</span></div>
+          <div class="text-[11px] text-indigo-600 mt-1">~$6.58/mo · Best value</div>
+        </button>
+      </div>
+
+      <ul class="space-y-2 text-xs text-gray-600 bg-gray-50 rounded-xl p-4 border border-gray-100">
+        <li class="flex items-center gap-2"><span class="text-indigo-600 font-bold">✓</span> Hosted Claude 5.5 &amp; 5.2 generation — no API key setup</li>
+        <li class="flex items-center gap-2"><span class="text-indigo-600 font-bold">✓</span> All 6 Vibe Coding Skill Packs + iterative version history</li>
+        <li class="flex items-center gap-2"><span class="text-indigo-600 font-bold">✓</span> 1-click AI Auto-Fix + unlimited white-label HTML exports</li>
+      </ul>
+
+      <div class="space-y-2.5">
+        <a id="modal-stripe-cta" href="https://buy.stripe.com/28E28s2cR7bPcrq0ZE5sA02" target="_blank" rel="noopener noreferrer"
+          class="block w-full text-center cta-gradient text-white font-bold py-3 rounded-xl hover:opacity-90 transition shadow-sm text-sm">
+          Checkout $79/yr with Stripe →
+        </a>
+        <a id="modal-paypal-cta" href="https://www.paypal.com/ncp/payment/PLB-S85TCP56ZZMP" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 w-full text-center bg-[#FFC439] hover:bg-[#f5ba2e] text-[#003087] font-bold py-2.5 rounded-xl transition text-sm">
+          Pay $9 with PayPal
+        </a>
+      </div>
+
+      <p class="text-[11px] text-center text-gray-400">
+        Secure payment via Stripe or PayPal. Prefer BYOK? <button type="button" onclick="closeProModal(); showBuilder();" class="text-indigo-600 hover:underline font-medium">Use VibeGen Free forever</button>.
+      </p>
+    </div>
+  </div>
+</div>
+
 <script>
 // ─── State ───────────────────────────────────
 let generatedCode   = '';
@@ -1196,9 +1319,104 @@ document.querySelectorAll('.example-chip').forEach(chip => {
   });
 });
 
+// ─── Hosted Pro Checkout (Stripe & PayPal) ───
+const CHECKOUT_LINKS = {
+  stripeMonthly: 'https://buy.stripe.com/aFaaEY3gVeEhaji9wa5sA01',
+  stripeAnnual: 'https://buy.stripe.com/28E28s2cR7bPcrq0ZE5sA02',
+  paypalMonthly: 'https://www.paypal.com/ncp/payment/PLB-S85TCP56ZZMP',
+};
+let selectedProPlan = 'annual';
+
+function selectProPlan(plan) {
+  selectedProPlan = plan === 'monthly' ? 'monthly' : 'annual';
+  const isAnnual = selectedProPlan === 'annual';
+
+  // Pricing section card controls
+  const tabM = document.getElementById('pricing-tab-monthly');
+  const tabA = document.getElementById('pricing-tab-annual');
+  const amtEl = document.getElementById('pricing-pro-amount');
+  const intEl = document.getElementById('pricing-pro-interval');
+  const pStripe = document.getElementById('pricing-stripe-cta');
+  if (tabM && tabA) {
+    tabM.className = isAnnual
+      ? 'flex-1 text-xs font-semibold py-1.5 px-3 rounded-lg transition text-gray-600 hover:text-gray-900'
+      : 'flex-1 text-xs font-semibold py-1.5 px-3 rounded-lg transition bg-white text-indigo-700 shadow-sm';
+    tabA.className = isAnnual
+      ? 'flex-1 text-xs font-semibold py-1.5 px-3 rounded-lg transition bg-white text-indigo-700 shadow-sm'
+      : 'flex-1 text-xs font-semibold py-1.5 px-3 rounded-lg transition text-gray-600 hover:text-gray-900';
+  }
+  if (amtEl) amtEl.textContent = isAnnual ? '$79' : '$9';
+  if (intEl) intEl.textContent = isAnnual ? '/ year (~$6.58/mo)' : '/ month';
+  if (pStripe) {
+    pStripe.href = isAnnual ? CHECKOUT_LINKS.stripeAnnual : CHECKOUT_LINKS.stripeMonthly;
+    pStripe.textContent = isAnnual ? 'Pay $79/yr with Stripe →' : 'Pay $9/mo with Stripe →';
+  }
+
+  // Upgrade modal controls
+  const mMonthly = document.getElementById('modal-plan-monthly');
+  const mAnnual = document.getElementById('modal-plan-annual');
+  const mStripe = document.getElementById('modal-stripe-cta');
+  if (mMonthly && mAnnual) {
+    mMonthly.className = isAnnual
+      ? 'text-left p-4 rounded-xl border-2 border-gray-200 hover:border-indigo-300 transition'
+      : 'text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 transition';
+    mAnnual.className = isAnnual
+      ? 'text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 transition relative'
+      : 'text-left p-4 rounded-xl border-2 border-gray-200 hover:border-indigo-300 transition relative';
+  }
+  if (mStripe) {
+    mStripe.href = isAnnual ? CHECKOUT_LINKS.stripeAnnual : CHECKOUT_LINKS.stripeMonthly;
+    mStripe.textContent = isAnnual ? 'Checkout $79/yr with Stripe →' : 'Checkout $9/mo with Stripe →';
+  }
+}
+
+function openProModal(defaultPlan) {
+  selectProPlan(defaultPlan || selectedProPlan || 'annual');
+  const modal = document.getElementById('pro-modal');
+  if (modal) modal.classList.remove('hidden');
+}
+
+function closeProModal() {
+  const modal = document.getElementById('pro-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function dismissCheckoutBanner() {
+  const banner = document.getElementById('checkout-banner');
+  if (banner) banner.classList.add('hidden');
+}
+
+function checkCheckoutSuccess() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('checkout') !== 'success') return;
+    const provider = (params.get('provider') || '').toLowerCase();
+    const plan = (params.get('plan') || '').toLowerCase();
+    const planLabel = plan === 'annual' ? 'Annual ($79/yr)' : plan === 'monthly' ? 'Monthly ($9/mo)' : 'Hosted Pro';
+    const providerLabel = provider === 'stripe' ? 'Stripe' : provider === 'paypal' ? 'PayPal' : 'checkout';
+    const detail = document.getElementById('checkout-banner-detail');
+    if (detail) {
+      detail.textContent = 'Your ' + planLabel + ' payment via ' + providerLabel + ' is confirmed. Check your receipt email for your Pro onboarding details.';
+    }
+    const banner = document.getElementById('checkout-banner');
+    if (banner) banner.classList.remove('hidden');
+    params.delete('checkout');
+    params.delete('provider');
+    params.delete('plan');
+    const clean = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+    window.history.replaceState({}, '', clean);
+  } catch (_) {}
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeProModal();
+});
+
 // ─── Init ────────────────────────────────────
 loadKey();
 renderSkillChips();
+selectProPlan('annual');
+checkCheckoutSuccess();
 </script>
 </body>
 </html>
