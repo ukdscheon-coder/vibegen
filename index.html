@@ -1,9 +1,35 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+  <link rel="canonical" href="https://vibegen.dev/">
   <meta charset="UTF-8" />
+  <meta name="description" content="Vibe-code complete web apps in one sentence with your own Claude 5.5 / 5.2 API account. Preview in an isolated sandbox, iterate with version history & AI Auto-Fix, and download clean HTML.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VibeGen — Build Any App in One Sentence</title>
+  <title>VibeGen — Vibe Code Any Web App in One Sentence</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VibeGen" />
+  <meta property="og:url" content="https://vibegen.dev/" />
+  <meta property="og:title" content="VibeGen — Vibe Code Any Web App in One Sentence" />
+  <meta property="og:description" content="Vibe-code complete web apps in one sentence with your own Claude 5.5 / 5.2 API account. Preview in an isolated sandbox, iterate with version history &amp; AI Auto-Fix, and download clean HTML." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VibeGen — Vibe Code Any Web App in One Sentence" />
+  <meta name="twitter:description" content="Describe any web app in one sentence. Preview in an isolated sandbox, iterate with AI Auto-Fix, and export clean standalone HTML." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VibeGen",
+    "url": "https://vibegen.dev/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "description": "Vibe-code complete web apps in one sentence with your own Claude 5.5 / 5.2 API account. Preview in an isolated sandbox, iterate with version history & AI Auto-Fix, and download clean standalone HTML.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -36,8 +62,11 @@
     .tab-active { border-bottom: 2px solid #4f46e5; color: #4f46e5; font-weight: 600; }
     .tab-inactive { border-bottom: 2px solid transparent; color: #6b7280; }
     .tab-inactive:hover { color: #374151; }
+    .skill-chip { transition: all 0.15s ease; }
+    .skill-chip-active { background: #eef2ff; border-color: #6366f1; color: #4338ca; font-weight: 600; }
+    .vp-active { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; font-weight: 600; }
     code, pre, .mono { font-family: 'SF Mono', 'Fira Code', 'Fira Mono', monospace; }
-    #preview-frame { border: none; width: 100%; height: 100%; background: white; }
+    #preview-frame { border: none; background: white; transition: width 0.2s ease, height 0.2s ease; }
   </style>
 </head>
 <body class="bg-gray-50 text-gray-900 antialiased">
@@ -57,14 +86,14 @@
         <span class="font-bold text-base tracking-tight">VibeGen</span>
       </div>
       <div class="flex items-center gap-3">
-        <a href="https://github.com/ukdscheon-coder/vibegen" target="_blank"
+        <a href="https://github.com/ukdscheon-coder/vibegen" target="_blank" rel="noopener noreferrer"
            class="hidden sm:flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-800 transition px-3 py-1.5 rounded-lg hover:bg-gray-100">
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
           GitHub
         </a>
-        <a href="https://buy.stripe.com/28EdRa0jp2AF7G82S71sQ00" target="_blank"
+        <a href="#pricing"
            class="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 rounded-lg hover:bg-indigo-100 transition">
-          ⚡ Go Pro · $9/mo
+          Plans &amp; support
         </a>
         <button onclick="showBuilder()" class="bg-indigo-600 text-white px-4 py-1.5 rounded-lg text-sm font-semibold hover:bg-indigo-700 transition shadow-sm">
           Start Building →
@@ -79,23 +108,23 @@
 
       <div class="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-100 text-indigo-700 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-8 uppercase tracking-wider">
         <span class="w-1.5 h-1.5 bg-indigo-500 rounded-full pulse-dot"></span>
-        Free · Open Source · No Lock-in
+        Vibe Coding Studio · Claude 5.5 &amp; 5.2 · Open Source
       </div>
 
       <h1 class="text-5xl md:text-7xl font-black text-gray-900 leading-tight mb-6 tracking-tight">
-        Build any web app<br>
+        Vibe code any app<br>
         <span class="gradient-text">in one sentence</span>
       </h1>
 
       <p class="text-xl md:text-2xl text-gray-500 mb-10 max-w-2xl mx-auto leading-relaxed">
-        Describe it. AI builds it. <strong class="text-gray-700">You own the code.</strong><br>
-        No subscriptions. No credit drain. No vendor lock-in.
+        Describe it. Pick vibe-coding skills. Iterate with AI Auto-Fix. <strong class="text-gray-700">You own the code.</strong><br>
+        Use your own Claude API account and export clean standalone HTML.
       </p>
 
       <div class="flex flex-col sm:flex-row gap-3 justify-center mb-6">
         <button onclick="showBuilder()"
           class="cta-gradient text-white px-8 py-4 rounded-xl text-lg font-bold hover:opacity-90 transition shadow-lg shadow-indigo-200">
-          ⚡ Start Building Free
+          ⚡ Start Vibe Coding Free
         </button>
         <a href="#compare"
           class="bg-white border border-gray-200 text-gray-700 px-8 py-4 rounded-xl text-lg font-semibold hover:border-gray-300 hover:shadow-sm transition">
@@ -104,117 +133,76 @@
       </div>
 
       <p class="text-sm text-gray-500 mb-10">
-        🔑 Requires a free Claude API key —
-        <a href="https://console.anthropic.com/settings/keys" target="_blank" class="text-indigo-600 underline hover:no-underline">get one at console.anthropic.com</a>
-        (2 min setup, ~$0.01 per app)
+        🔑 Requires a Claude API key with API billing —
+        <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline hover:no-underline">get one at console.anthropic.com</a>
+        (API usage is billed separately by Anthropic)
       </p>
 
       <!-- Example chips -->
       <div class="bg-white rounded-2xl border border-gray-200 shadow-lg p-5 text-left max-w-2xl mx-auto fade-in">
         <p class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Click an example to try it:</p>
         <div class="flex flex-wrap gap-2" id="landing-chips">
-          <button class="example-chip text-sm bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-300 px-3 py-1.5 rounded-lg transition" data-prompt="A todo list app with priority levels (High/Medium/Low), due dates, category filters, and a dark mode toggle">📝 Todo app + dark mode</button>
-          <button class="example-chip text-sm bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-300 px-3 py-1.5 rounded-lg transition" data-prompt="A personal expense tracker with categories, monthly budget limits, and a donut chart showing spending by category">💰 Expense tracker + charts</button>
-          <button class="example-chip text-sm bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-300 px-3 py-1.5 rounded-lg transition" data-prompt="A Pomodoro timer with a task list, work/break sessions, and a daily productivity score">⏰ Pomodoro timer</button>
-          <button class="example-chip text-sm bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-300 px-3 py-1.5 rounded-lg transition" data-prompt="A recipe manager where I can add, search, and filter recipes by ingredients or cuisine type with beautiful card layout">🍳 Recipe manager</button>
-          <button class="example-chip text-sm bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-300 px-3 py-1.5 rounded-lg transition" data-prompt="A habit tracker that shows daily streaks, a weekly heatmap, and motivational messages when you hit milestones">✅ Habit tracker + streaks</button>
-          <button class="example-chip text-sm bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-300 px-3 py-1.5 rounded-lg transition" data-prompt="A beautiful personal portfolio website with hero section, skills grid, project cards with modal popups, and contact form">🎨 Portfolio website</button>
+          <button class="example-chip text-sm bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-300 px-3 py-1.5 rounded-lg transition" data-prompt="A todo list app with priority levels (High/Medium/Low), due dates, category filters, and a dark mode toggle" data-skills="a11y">📝 Todo app + dark mode</button>
+          <button class="example-chip text-sm bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-300 px-3 py-1.5 rounded-lg transition" data-prompt="A personal expense tracker with categories, monthly budget limits, CSV export, and interactive SVG charts showing spending by category" data-skills="saas,data">💰 Expense tracker + charts</button>
+          <button class="example-chip text-sm bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-300 px-3 py-1.5 rounded-lg transition" data-prompt="A neon arcade brick-breaker game on HTML5 Canvas with keyboard and touch controls, power-ups, combo multiplier, and local high score" data-skills="game">🎮 Arcade Canvas game</button>
+          <button class="example-chip text-sm bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-300 px-3 py-1.5 rounded-lg transition" data-prompt="A mobile-first Pomodoro & focus timer with custom work/break intervals, task queue, circular progress ring, and daily streak stats" data-skills="pwa,a11y">⏰ Pomodoro PWA timer</button>
+          <button class="example-chip text-sm bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-300 px-3 py-1.5 rounded-lg transition" data-prompt="A SaaS landing page for an AI design tool with interactive ROI calculator, feature tabs, testimonials, pricing toggle, and FAQ accordion" data-skills="landing,a11y">🚀 SaaS landing page</button>
+          <button class="example-chip text-sm bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-300 px-3 py-1.5 rounded-lg transition" data-prompt="A daily habit tracker with up to 10 habits, streak counters, weekly heatmap grid, and milestone celebration animations" data-skills="pwa,data">✅ Habit tracker + heatmap</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Comparison Section -->
+  <!-- Capabilities Section -->
   <section class="py-24 px-5 bg-white" id="compare">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-14">
-        <h2 class="text-3xl md:text-4xl font-bold mb-3">Why VibeGen beats the rest</h2>
-        <p class="text-gray-500 text-lg">We fixed every frustration users had with Base44 and other AI builders.</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-3">Built for 2026 Vibe Coding</h2>
+        <p class="text-gray-500 text-lg">Generate, preview safely, iterate with snapshots, auto-fix runtime errors, and export clean HTML.</p>
       </div>
 
-      <!-- Comparison table -->
       <div class="rounded-2xl border border-gray-200 overflow-hidden shadow-sm mb-16">
-        <table class="w-full text-sm">
-          <thead>
-            <tr class="bg-gray-50 border-b border-gray-200">
-              <th class="px-6 py-4 text-left font-semibold text-gray-600">Feature</th>
-              <th class="px-6 py-4 text-center font-bold text-indigo-600">
-                <span class="inline-flex items-center gap-1.5">⚡ VibeGen</span>
-              </th>
-              <th class="px-6 py-4 text-center font-semibold text-gray-400">Base44 / Others</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-gray-100">
-            <tr class="hover:bg-gray-50 transition">
-              <td class="px-6 py-3.5 font-medium">Pricing model</td>
-              <td class="px-6 py-3.5 text-center"><span class="bg-green-50 text-green-700 px-2.5 py-0.5 rounded-full text-xs font-semibold">Your own API key — pay what you use</span></td>
-              <td class="px-6 py-3.5 text-center text-gray-400 text-xs">$16–$99/mo + credits that expire</td>
-            </tr>
-            <tr class="hover:bg-gray-50 transition">
-              <td class="px-6 py-3.5 font-medium">Code ownership</td>
-              <td class="px-6 py-3.5 text-center text-green-600 font-semibold">✅ Download & own forever</td>
-              <td class="px-6 py-3.5 text-center text-red-400">❌ Platform lock-in</td>
-            </tr>
-            <tr class="hover:bg-gray-50 transition">
-              <td class="px-6 py-3.5 font-medium">Credit drain while debugging</td>
-              <td class="px-6 py-3.5 text-center text-green-600 font-semibold">✅ None</td>
-              <td class="px-6 py-3.5 text-center text-red-400">❌ Eats credits fast</td>
-            </tr>
-            <tr class="hover:bg-gray-50 transition">
-              <td class="px-6 py-3.5 font-medium">Account required</td>
-              <td class="px-6 py-3.5 text-center text-green-600 font-semibold">✅ No signup needed</td>
-              <td class="px-6 py-3.5 text-center text-red-400">❌ Mandatory</td>
-            </tr>
-            <tr class="hover:bg-gray-50 transition">
-              <td class="px-6 py-3.5 font-medium">Open source</td>
-              <td class="px-6 py-3.5 text-center text-green-600 font-semibold">✅ MIT licensed</td>
-              <td class="px-6 py-3.5 text-center text-red-400">❌ Closed source</td>
-            </tr>
-            <tr class="hover:bg-gray-50 transition">
-              <td class="px-6 py-3.5 font-medium">Deploy anywhere</td>
-              <td class="px-6 py-3.5 text-center text-green-600 font-semibold">✅ Static HTML, host anywhere free</td>
-              <td class="px-6 py-3.5 text-center text-red-400">❌ Hosted by them only</td>
-            </tr>
-            <tr class="hover:bg-gray-50 transition">
-              <td class="px-6 py-3.5 font-medium">Security</td>
-              <td class="px-6 py-3.5 text-center text-green-600 font-semibold">✅ Your key, your data</td>
-              <td class="px-6 py-3.5 text-center text-red-400">❌ Critical CVEs exposed user data</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="p-6 text-gray-600 text-sm md:text-base flex flex-wrap gap-x-6 gap-y-2 justify-center">
+          <span>✓ Claude 5.5 &amp; 5.2 Models</span>
+          <span>✓ Vibe Coding Skill Packs</span>
+          <span>✓ Isolated Sandbox Preview</span>
+          <span>✓ 1-Click AI Auto-Fix</span>
+          <span>✓ Undo/Redo Version History</span>
+          <span>✓ Clean Standalone HTML Export</span>
+        </div>
       </div>
 
       <!-- Feature cards -->
       <div class="grid md:grid-cols-3 gap-5">
         <div class="p-6 rounded-2xl border border-gray-200 hover:border-indigo-200 hover:shadow-md transition group">
+          <div class="text-3xl mb-3 group-hover:scale-110 transition">🧩</div>
+          <h3 class="font-bold text-lg mb-2">Vibe Coding Skill Packs</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Toggle SaaS Dashboard, Canvas Game, Mobile PWA, Landing Page, Data Visualizer, or Accessibility presets to inject battle-tested engineering patterns.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-gray-200 hover:border-indigo-200 hover:shadow-md transition group">
+          <div class="text-3xl mb-3 group-hover:scale-110 transition">🛠️</div>
+          <h3 class="font-bold text-lg mb-2">Live Error Capture &amp; Auto-Fix</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Runtime errors inside the sandboxed preview are captured automatically so you can repair them with a single click.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-gray-200 hover:border-indigo-200 hover:shadow-md transition group">
+          <div class="text-3xl mb-3 group-hover:scale-110 transition">🔒</div>
+          <h3 class="font-bold text-lg mb-2">Isolated Safe Preview</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Previews run in an opaque-origin sandbox that cannot access your API key, with an in-memory storage shim so storage-based apps still work smoothly.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-gray-200 hover:border-indigo-200 hover:shadow-md transition group">
+          <div class="text-3xl mb-3 group-hover:scale-110 transition">🔄</div>
+          <h3 class="font-bold text-lg mb-2">Iterate + Version History</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Refine your app in plain English, step backward or forward across versions with Undo/Redo, and test Desktop, Tablet, and Mobile layouts.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-gray-200 hover:border-indigo-200 hover:shadow-md transition group">
           <div class="text-3xl mb-3 group-hover:scale-110 transition">🔑</div>
           <h3 class="font-bold text-lg mb-2">Bring Your Own Key</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">Use your Claude or OpenAI API key. Pay Anthropic/OpenAI directly — no markups, no monthly subscriptions, no credits.</p>
+          <p class="text-gray-500 text-sm leading-relaxed">Use your Claude API key. Anthropic bills API usage separately; generation, iteration, and auto-fix all consume tokens.</p>
         </div>
         <div class="p-6 rounded-2xl border border-gray-200 hover:border-indigo-200 hover:shadow-md transition group">
           <div class="text-3xl mb-3 group-hover:scale-110 transition">📦</div>
           <h3 class="font-bold text-lg mb-2">Own Your Code</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">Every app is a single HTML file. Download it, host it on GitHub Pages, Netlify, or Cloudflare — free, forever.</p>
-        </div>
-        <div class="p-6 rounded-2xl border border-gray-200 hover:border-indigo-200 hover:shadow-md transition group">
-          <div class="text-3xl mb-3 group-hover:scale-110 transition">⚡</div>
-          <h3 class="font-bold text-lg mb-2">Instant Preview</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">See your app live in the browser within seconds. Iterate with follow-up prompts until it's exactly right.</p>
-        </div>
-        <div class="p-6 rounded-2xl border border-gray-200 hover:border-indigo-200 hover:shadow-md transition group">
-          <div class="text-3xl mb-3 group-hover:scale-110 transition">🔓</div>
-          <h3 class="font-bold text-lg mb-2">Zero Lock-in</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">The output is plain HTML+CSS+JS. No proprietary runtime. No database lock-in. Pure web standards.</p>
-        </div>
-        <div class="p-6 rounded-2xl border border-gray-200 hover:border-indigo-200 hover:shadow-md transition group">
-          <div class="text-3xl mb-3 group-hover:scale-110 transition">🌍</div>
-          <h3 class="font-bold text-lg mb-2">Open Source</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">Fully auditable and self-hostable. MIT licensed. Fork it, extend it, run your own instance.</p>
-        </div>
-        <div class="p-6 rounded-2xl border border-gray-200 hover:border-indigo-200 hover:shadow-md transition group">
-          <div class="text-3xl mb-3 group-hover:scale-110 transition">🔄</div>
-          <h3 class="font-bold text-lg mb-2">Iterative Editing</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">Not happy? Describe changes in plain English and the AI rewrites exactly what you ask. No re-generating from scratch.</p>
+          <p class="text-gray-500 text-sm leading-relaxed">Every app exports as a clean, single standalone HTML file with zero proprietary lock-in. Host it anywhere for free.</p>
         </div>
       </div>
     </div>
@@ -236,11 +224,11 @@
           <div class="text-4xl font-black text-gray-900 mb-1">$0</div>
           <div class="text-sm text-gray-400 mb-6">+ Anthropic API costs (your key)</div>
           <ul class="space-y-3 mb-8 text-sm text-gray-600">
-            <li class="flex items-center gap-2"><span class="text-green-500 font-bold">✓</span> Unlimited app generations</li>
-            <li class="flex items-center gap-2"><span class="text-green-500 font-bold">✓</span> Download HTML, own your code</li>
-            <li class="flex items-center gap-2"><span class="text-green-500 font-bold">✓</span> All 3 Claude models</li>
-            <li class="flex items-center gap-2"><span class="text-green-500 font-bold">✓</span> No account required</li>
-            <li class="flex items-center gap-2"><span class="text-green-500 font-bold">✓</span> Open source (MIT)</li>
+            <li class="flex items-center gap-2"><span class="text-green-500 font-bold">✓</span> Unlimited app generations &amp; iterations</li>
+            <li class="flex items-center gap-2"><span class="text-green-500 font-bold">✓</span> All 4 Claude 5.5 &amp; 5.2 models</li>
+            <li class="flex items-center gap-2"><span class="text-green-500 font-bold">✓</span> Vibe Coding Skill Packs &amp; AI Auto-Fix</li>
+            <li class="flex items-center gap-2"><span class="text-green-500 font-bold">✓</span> Download clean standalone HTML</li>
+            <li class="flex items-center gap-2"><span class="text-green-500 font-bold">✓</span> No account required · Open source (MIT)</li>
           </ul>
           <button onclick="showBuilder()"
             class="w-full border-2 border-indigo-600 text-indigo-600 font-bold py-3 rounded-xl hover:bg-indigo-50 transition">
@@ -248,26 +236,19 @@
           </button>
         </div>
 
-        <!-- Pro -->
-        <div class="bg-white rounded-2xl border-2 border-indigo-500 p-8 shadow-lg relative">
-          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
-            <span class="bg-indigo-600 text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider">Most popular</span>
+        <div class="bg-white rounded-2xl border border-indigo-200 p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold text-indigo-500 uppercase tracking-widest mb-3">Hosted Pro · Early Access</div>
+            <h3 class="text-2xl font-bold mb-3">Zero-setup hosted builder</h3>
+            <p class="text-gray-600 text-sm mb-4">Want hosted Claude 5.5 / 5.2 generation without managing API keys, plus 1-click live hosting and Pro skill templates?</p>
+            <ul class="space-y-2.5 mb-6 text-sm text-gray-600">
+              <li class="flex items-center gap-2"><span class="text-indigo-500 font-bold">→</span> Managed Claude API credits (no BYOK setup)</li>
+              <li class="flex items-center gap-2"><span class="text-indigo-500 font-bold">→</span> 1-click custom-domain publishing</li>
+              <li class="flex items-center gap-2"><span class="text-indigo-500 font-bold">→</span> White-label export &amp; priority support</li>
+            </ul>
+            <p class="text-xs text-gray-400 mb-6">Checkout is temporarily paused while Pro pricing and billing are finalized. The free BYOK builder above is live now.</p>
           </div>
-          <div class="text-xs font-bold text-indigo-500 uppercase tracking-widest mb-3">Pro</div>
-          <div class="text-4xl font-black text-gray-900 mb-1">$9<span class="text-xl font-normal text-gray-400">/mo</span></div>
-          <div class="text-sm text-gray-400 mb-6">Everything in Free, plus:</div>
-          <ul class="space-y-3 mb-8 text-sm text-gray-600">
-            <li class="flex items-center gap-2"><span class="text-indigo-500 font-bold">✓</span> Priority email support</li>
-            <li class="flex items-center gap-2"><span class="text-indigo-500 font-bold">✓</span> Early access to new features</li>
-            <li class="flex items-center gap-2"><span class="text-indigo-500 font-bold">✓</span> Feature request voting</li>
-            <li class="flex items-center gap-2"><span class="text-indigo-500 font-bold">✓</span> Supporter badge on GitHub</li>
-            <li class="flex items-center gap-2"><span class="text-indigo-500 font-bold">✓</span> Help keep VibeGen free for everyone</li>
-          </ul>
-          <a href="https://buy.stripe.com/28EdRa0jp2AF7G82S71sQ00" target="_blank"
-            class="block w-full text-center cta-gradient text-white font-bold py-3 rounded-xl hover:opacity-90 transition shadow-md shadow-indigo-200">
-            ⚡ Go Pro — $9/month
-          </a>
-          <p class="text-center text-xs text-gray-400 mt-3">Cancel anytime · Secure checkout by Stripe</p>
+          <a href="https://github.com/ukdscheon-coder/vibegen/issues/new?title=VibeGen%20Pro%20Early%20Access" target="_blank" rel="noopener noreferrer" class="block text-center cta-gradient text-white font-bold py-3 rounded-xl hover:opacity-90 transition shadow-sm">Request Pro Early Access →</a>
         </div>
 
       </div>
@@ -277,7 +258,7 @@
   <!-- CTA banner -->
   <section class="cta-gradient py-20 px-5 text-center">
     <div class="max-w-xl mx-auto">
-      <h2 class="text-3xl font-bold text-white mb-3">Ready to build something?</h2>
+      <h2 class="text-3xl font-bold text-white mb-3">Ready to vibe code something?</h2>
       <p class="text-indigo-200 mb-8 text-lg">No account. No credit card. Just describe your app.</p>
       <button onclick="showBuilder()"
         class="bg-white text-indigo-700 font-bold px-8 py-4 rounded-xl text-lg hover:bg-indigo-50 transition shadow-xl">
@@ -295,13 +276,13 @@
         </div>
         <span class="font-semibold text-gray-300">VibeGen</span>
       </div>
-      <p>Open source. MIT licensed. <a href="https://github.com/ukdscheon-coder/vibegen" class="text-indigo-400 hover:text-indigo-300 transition">⭐ Star on GitHub</a></p>
+      <p>Open source. MIT licensed. <a href="https://github.com/ukdscheon-coder/vibegen" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 transition">⭐ Star on GitHub</a></p>
       <div class="flex flex-wrap items-center justify-center gap-3 mt-3">
-        <a href="https://buy.stripe.com/28EdRa0jp2AF7G82S71sQ00" target="_blank"
+        <a href="#pricing"
           class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-4 py-2 rounded-full transition">
-          ⚡ Go Pro · $9/mo
+          Plans &amp; support
         </a>
-        <a href="https://ko-fi.com/vibegen" target="_blank"
+        <a href="https://ko-fi.com/vibegen" target="_blank" rel="noopener noreferrer"
           class="inline-flex items-center gap-2 bg-[#FF5E5B] hover:bg-[#ff4642] text-white text-xs font-semibold px-4 py-2 rounded-full transition">
           ☕ Support on Ko-fi
         </a>
@@ -330,10 +311,20 @@
           <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
         </div>
         <span class="font-bold text-sm">VibeGen</span>
+        <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-600 border border-indigo-100 px-1.5 py-0.5 rounded">2026 Studio</span>
       </div>
     </div>
 
     <div class="flex items-center gap-2">
+      <!-- Version history controls -->
+      <div id="version-controls" class="hidden items-center gap-1 border border-gray-200 rounded-lg px-1.5 py-1 bg-gray-50">
+        <button id="btn-undo" onclick="undoSnapshot()" title="Undo version"
+          class="text-xs px-1.5 py-0.5 rounded text-gray-600 hover:bg-white hover:text-gray-900 disabled:opacity-35 disabled:cursor-not-allowed transition">↶</button>
+        <span id="version-label" class="text-[11px] font-semibold text-gray-600 px-1 select-none">v1/1</span>
+        <button id="btn-redo" onclick="redoSnapshot()" title="Redo version"
+          class="text-xs px-1.5 py-0.5 rounded text-gray-600 hover:bg-white hover:text-gray-900 disabled:opacity-35 disabled:cursor-not-allowed transition">↷</button>
+      </div>
+
       <button onclick="toggleKeyPanel()"
         class="flex items-center gap-1.5 text-xs border border-gray-200 px-3 py-1.5 rounded-lg text-gray-500 hover:text-gray-700 hover:border-gray-300 transition">
         🔑 <span id="key-status-label">Set API Key</span>
@@ -353,15 +344,15 @@
   <div id="key-panel" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-3 flex-shrink-0">
     <div class="max-w-lg mx-auto flex items-center gap-3">
       <div class="flex-1">
-        <label class="block text-xs font-semibold text-amber-800 mb-1">
-          Claude API Key — stored only in your browser, never sent to our servers
+        <label for="key-input" class="block text-xs font-semibold text-amber-800 mb-1">
+          Claude API Key — stored in this browser; sent over HTTPS through our /api/generate proxy to Anthropic
         </label>
         <input type="password" id="key-input"
           placeholder="sk-ant-api03-..."
           class="w-full border border-amber-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
           oninput="onKeyInput(this.value)" />
       </div>
-      <a href="https://console.anthropic.com/settings/keys" target="_blank"
+      <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer"
         class="text-xs text-amber-700 underline hover:no-underline whitespace-nowrap">Get key ↗</a>
     </div>
   </div>
@@ -369,51 +360,61 @@
   <!-- Main layout -->
   <div class="flex-1 flex overflow-hidden min-h-0">
 
-    <!-- ── LEFT: Prompt sidebar ── -->
-    <aside class="w-72 bg-white border-r border-gray-200 flex flex-col flex-shrink-0">
+    <!-- ── LEFT: Prompt & Vibe Coding Skills sidebar ── -->
+    <aside class="w-80 bg-white border-r border-gray-200 flex flex-col flex-shrink-0">
       <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
 
         <!-- Prompt -->
         <div class="flex flex-col gap-1.5">
-          <label class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Describe your app</label>
+          <label for="prompt-input" class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Describe your app</label>
           <textarea id="prompt-input"
-            placeholder="e.g. A todo list with priority levels, due dates, search, and dark mode..."
+            placeholder="e.g. A personal finance dashboard with category budgets, interactive SVG charts, CSV export, and dark mode..."
             class="border border-gray-200 rounded-xl p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-            rows="6"></textarea>
+            rows="5"></textarea>
         </div>
 
-        <!-- Examples -->
+        <!-- Vibe Coding Skill Packs -->
         <div class="flex flex-col gap-1.5">
-          <span class="text-xs text-gray-400 font-medium">Quick start:</span>
-          <button onclick="usePrompt('A beautiful todo list app with High/Medium/Low priorities, due dates, tag filters, search, and a dark mode toggle')"
-            class="text-left text-xs bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-200 rounded-lg px-3 py-2.5 transition leading-snug">
-            📝 Todo list with priorities & dark mode
-          </button>
-          <button onclick="usePrompt('A personal budget tracker: add income/expenses with categories, monthly bar chart, and budget limit warnings')"
-            class="text-left text-xs bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-200 rounded-lg px-3 py-2.5 transition leading-snug">
-            💰 Budget tracker with charts
-          </button>
-          <button onclick="usePrompt('A Pomodoro productivity timer: 25/5 min cycles, custom task list, session count, and a circular progress ring')"
-            class="text-left text-xs bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-200 rounded-lg px-3 py-2.5 transition leading-snug">
-            ⏰ Pomodoro timer
-          </button>
-          <button onclick="usePrompt('A recipe book app: add recipes with ingredients, steps, cuisine type, search and filter cards, serving size adjuster')"
-            class="text-left text-xs bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-200 rounded-lg px-3 py-2.5 transition leading-snug">
-            🍳 Recipe manager
-          </button>
-          <button onclick="usePrompt('A daily habit tracker: track up to 10 habits, show streak count, weekly heatmap grid, and level-up milestone rewards')"
-            class="text-left text-xs bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-200 rounded-lg px-3 py-2.5 transition leading-snug">
-            ✅ Habit tracker + streaks
-          </button>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Vibe Coding Skills</span>
+            <span id="skills-count" class="text-[11px] text-indigo-600 font-medium">0 active</span>
+          </div>
+          <div id="skills-grid" class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-skill="saas" onclick="toggleSkill('saas')"
+              class="skill-chip text-left text-[11px] border border-gray-200 rounded-lg px-2.5 py-2 text-gray-600 hover:border-indigo-300 bg-gray-50">
+              📊 SaaS Dashboard
+            </button>
+            <button type="button" data-skill="game" onclick="toggleSkill('game')"
+              class="skill-chip text-left text-[11px] border border-gray-200 rounded-lg px-2.5 py-2 text-gray-600 hover:border-indigo-300 bg-gray-50">
+              🎮 Canvas Game
+            </button>
+            <button type="button" data-skill="pwa" onclick="toggleSkill('pwa')"
+              class="skill-chip text-left text-[11px] border border-gray-200 rounded-lg px-2.5 py-2 text-gray-600 hover:border-indigo-300 bg-gray-50">
+              📱 Mobile PWA
+            </button>
+            <button type="button" data-skill="landing" onclick="toggleSkill('landing')"
+              class="skill-chip text-left text-[11px] border border-gray-200 rounded-lg px-2.5 py-2 text-gray-600 hover:border-indigo-300 bg-gray-50">
+              🚀 Landing Page
+            </button>
+            <button type="button" data-skill="data" onclick="toggleSkill('data')"
+              class="skill-chip text-left text-[11px] border border-gray-200 rounded-lg px-2.5 py-2 text-gray-600 hover:border-indigo-300 bg-gray-50">
+              📈 Data Visualizer
+            </button>
+            <button type="button" data-skill="a11y" onclick="toggleSkill('a11y')"
+              class="skill-chip text-left text-[11px] border border-gray-200 rounded-lg px-2.5 py-2 text-gray-600 hover:border-indigo-300 bg-gray-50">
+              ♿ A11y &amp; Polish
+            </button>
+          </div>
         </div>
 
         <!-- Model -->
         <div class="flex flex-col gap-1.5">
-          <label class="text-xs font-semibold text-gray-600 uppercase tracking-wider">AI Model</label>
-          <select id="model-select" class="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
-            <option value="claude-opus-4-8">Claude Opus 4 — Best quality</option>
-            <option value="claude-sonnet-5">Claude Sonnet 5 — Faster</option>
-            <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5 — Cheapest</option>
+          <label for="model-select" class="text-xs font-semibold text-gray-600 uppercase tracking-wider">AI Model (Dec 2026)</label>
+          <select id="model-select" class="border border-gray-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+            <option value="claude-sonnet-5-5" selected>Claude Sonnet 5.5 — Best coding balance ($2/$10)</option>
+            <option value="claude-opus-5-5">Claude Opus 5.5 — Flagship agentic coding ($4/$20)</option>
+            <option value="claude-haiku-5-5">Claude Haiku 5.5 — Fastest prototyping ($0.10/$0.50)</option>
+            <option value="claude-fable-5-2">Claude Fable 5.2 — Deepest reasoning ($8/$40)</option>
           </select>
         </div>
 
@@ -424,15 +425,39 @@
         </button>
 
         <!-- Iterate section (appears after first gen) -->
-        <div id="section-iterate" class="hidden border-t border-gray-100 pt-4 flex flex-col gap-1.5">
-          <label class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Modify / Improve</label>
+        <div id="section-iterate" class="hidden border-t border-gray-100 pt-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <label for="iterate-input" class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Iterate / Add Feature</label>
+            <span class="text-[11px] text-gray-400">Uses active version</span>
+          </div>
           <textarea id="iterate-input"
-            placeholder="e.g. Make the header taller, add export to CSV button, change colors to green..."
+            placeholder="e.g. Add keyboard shortcuts, export to JSON/CSV, switch accent color to emerald..."
             class="border border-gray-200 rounded-lg p-2.5 text-xs resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500"
             rows="3"></textarea>
-          <button onclick="iterateApp()"
+          <button id="btn-iterate" onclick="iterateApp()"
             class="w-full bg-purple-600 text-white py-2.5 rounded-lg font-semibold text-xs hover:bg-purple-700 transition">
-            🔄 Update App
+            🔄 Update Current App
+          </button>
+        </div>
+
+        <!-- Examples -->
+        <div class="flex flex-col gap-1.5 border-t border-gray-100 pt-3">
+          <span class="text-xs text-gray-400 font-medium">Quick start:</span>
+          <button onclick="usePrompt('A beautiful todo list app with High/Medium/Low priorities, due dates, tag filters, search, and a dark mode toggle', ['a11y'])"
+            class="text-left text-xs bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-200 rounded-lg px-3 py-2 transition leading-snug">
+            📝 Todo list with priorities &amp; dark mode
+          </button>
+          <button onclick="usePrompt('A personal budget tracker: add income/expenses with categories, interactive monthly SVG bar chart, CSV export, and budget limit warnings', ['saas','data'])"
+            class="text-left text-xs bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-200 rounded-lg px-3 py-2 transition leading-snug">
+            💰 Budget tracker with charts
+          </button>
+          <button onclick="usePrompt('A neon arcade brick-breaker game on HTML5 Canvas with keyboard & touch controls, power-ups, combo score, and high score persistence', ['game'])"
+            class="text-left text-xs bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-200 rounded-lg px-3 py-2 transition leading-snug">
+            🎮 Arcade Canvas game
+          </button>
+          <button onclick="usePrompt('A Pomodoro productivity timer: 25/5 min cycles, custom task list, session count, and a circular progress ring', ['pwa','a11y'])"
+            class="text-left text-xs bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-200 rounded-lg px-3 py-2 transition leading-snug">
+            ⏰ Pomodoro timer
           </button>
         </div>
       </div>
@@ -441,7 +466,7 @@
     <!-- ── RIGHT: Output pane ── -->
     <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
 
-      <!-- Tab bar -->
+      <!-- Tab & Viewport bar -->
       <div class="bg-white border-b border-gray-200 px-4 flex items-center gap-0 flex-shrink-0">
         <button id="tab-btn-preview" onclick="switchTab('preview')"
           class="px-4 py-3 text-sm transition tab-active">
@@ -451,7 +476,23 @@
           class="px-4 py-3 text-sm transition tab-inactive">
           Code
         </button>
+
+        <!-- Viewport toggles (shown when preview has code) -->
+        <div id="viewport-controls" class="hidden items-center gap-1 ml-4 py-1.5">
+          <button type="button" data-vp="desktop" onclick="setViewport('desktop')"
+            class="vp-btn vp-active text-xs border border-gray-200 px-2.5 py-1 rounded-md transition">🖥️ Desktop</button>
+          <button type="button" data-vp="tablet" onclick="setViewport('tablet')"
+            class="vp-btn text-xs border border-gray-200 px-2.5 py-1 rounded-md text-gray-500 hover:text-gray-800 transition">📱 Tablet</button>
+          <button type="button" data-vp="mobile" onclick="setViewport('mobile')"
+            class="vp-btn text-xs border border-gray-200 px-2.5 py-1 rounded-md text-gray-500 hover:text-gray-800 transition">📲 Mobile</button>
+        </div>
+
         <div class="ml-auto flex items-center gap-2 py-2">
+          <button id="btn-reload" onclick="reloadPreview()"
+            class="hidden text-xs border border-gray-200 px-2.5 py-1.5 rounded-lg text-gray-500 hover:text-gray-700 hover:border-gray-300 transition"
+            title="Reload preview">
+            ↻ Reload
+          </button>
           <button id="btn-copy" onclick="copyCode()"
             class="hidden text-xs border border-gray-200 px-3 py-1.5 rounded-lg text-gray-500 hover:text-gray-700 hover:border-gray-300 transition">
             📋 Copy
@@ -459,34 +500,52 @@
         </div>
       </div>
 
+      <!-- Runtime error banner (hidden until preview reports an error) -->
+      <div id="runtime-error-bar" class="hidden bg-red-50 border-b border-red-200 px-4 py-2 flex items-center justify-between gap-3 flex-shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-red-600 text-sm flex-shrink-0">⚠️</span>
+          <p id="runtime-error-text" class="text-xs text-red-800 font-medium truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button id="btn-autofix" onclick="autoFixErrors()"
+            class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition shadow-sm">
+            ✨ AI Auto-Fix
+          </button>
+          <button onclick="clearPreviewErrors()" title="Dismiss"
+            class="text-xs text-red-500 hover:text-red-800 px-1.5 py-1">✕</button>
+        </div>
+      </div>
+
       <!-- Output area -->
       <div class="flex-1 relative overflow-hidden">
 
         <!-- Empty state -->
-        <div id="state-empty" class="absolute inset-0 flex items-center justify-center text-center">
+        <div id="state-empty" class="absolute inset-0 flex items-center justify-center text-center p-6">
           <div>
             <div class="text-6xl mb-4">⚡</div>
-            <h3 class="text-xl font-bold text-gray-700 mb-2">Ready to forge</h3>
-            <p class="text-gray-400 text-sm max-w-xs mx-auto">Set your Claude API key, describe what you want to build, and hit Generate.</p>
+            <h3 class="text-xl font-bold text-gray-700 mb-2">Ready to vibe code</h3>
+            <p class="text-gray-400 text-sm max-w-sm mx-auto">Set your Claude API key, toggle optional Vibe Coding Skills, describe your app, and hit Generate.</p>
           </div>
         </div>
 
         <!-- Loading state -->
-        <div id="state-loading" class="hidden absolute inset-0 flex items-center justify-center">
-          <div class="text-center">
+        <div id="state-loading" class="hidden absolute inset-0 flex items-center justify-center p-6 bg-gray-50/90">
+          <div class="text-center max-w-sm">
             <div class="relative w-14 h-14 mx-auto mb-6">
               <div class="absolute inset-0 rounded-full border-4 border-indigo-100"></div>
               <div class="absolute inset-0 rounded-full border-4 border-t-indigo-600 spin"></div>
             </div>
             <p id="loading-title" class="text-gray-800 font-semibold">Generating your app…</p>
             <p id="loading-sub" class="text-gray-400 text-sm mt-1">AI is crafting your code</p>
+            <p id="loading-stats" class="text-xs text-indigo-600 font-mono mt-3"></p>
           </div>
         </div>
 
         <!-- Preview iframe -->
-        <div id="pane-preview" class="hidden absolute inset-0">
+        <div id="pane-preview" class="hidden absolute inset-0 bg-slate-200/70 flex items-center justify-center overflow-auto">
           <iframe id="preview-frame"
-            sandbox="allow-scripts allow-same-origin allow-forms allow-modals"
+            title="Generated app preview (isolated)"
+            sandbox="allow-scripts allow-forms allow-modals"
             class="w-full h-full border-0 bg-white"></iframe>
         </div>
 
@@ -495,6 +554,19 @@
           <pre id="code-display" class="text-green-300 text-xs leading-relaxed mono whitespace-pre-wrap break-words"></pre>
         </div>
 
+      </div>
+
+      <!-- Visible Isolated-Preview Storage & Status Notice Bar (outside absolute panes!) -->
+      <div id="preview-notice-bar" class="bg-white border-t border-gray-200 px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600 flex-shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1 font-medium text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-full">
+            🔒 Isolated Sandbox
+          </span>
+          <span>
+            Preview runs with an in-memory storage shim so your API key stays private. <strong>Download HTML</strong> for persistent browser <code class="text-[11px] bg-gray-100 px-1 rounded">localStorage</code>.
+          </span>
+        </div>
+        <span id="preview-health" class="text-[11px] text-gray-400 font-medium">Idle</span>
       </div>
     </div>
   </div>
@@ -508,7 +580,45 @@
 // ─── State ───────────────────────────────────
 let generatedCode   = '';
 let currentTab      = 'preview';
-let history         = [];   // Claude conversation history for iteration
+let currentViewport = 'desktop';
+let activeSkills    = new Set();
+let snapshots       = [];   // { code, label, model, skills, timestamp }
+let snapshotIndex   = -1;
+let previewErrors   = [];   // runtime errors reported by isolated iframe
+
+// ─── Vibe Coding Skill Packs (Dec 2026) ──────
+const SKILL_PROMPTS = {
+  saas: 'SKILL [SaaS / Dashboard]: Build a clean application shell with sidebar or top navigation, KPI summary cards, filterable/searchable tables or lists, crisp data hierarchy, subtle borders, and light/dark mode support.',
+  game: 'SKILL [Interactive Game / Canvas]: Build a smooth 60fps HTML5 Canvas or SVG game with requestAnimationFrame, responsive keyboard + pointer/touch controls, clear score/high-score HUD, pause/restart controls, and a crisp game-over screen.',
+  pwa: 'SKILL [Mobile-First PWA]: Design mobile-first with thumb-friendly >=44px touch targets, bottom navigation or floating action button on small screens, safe-area padding, crisp typography, and instant responsive feedback.',
+  landing: 'SKILL [Landing + Conversion]: Structure with a high-impact hero, clear value proposition, interactive live demo or calculator widget, feature grid, social proof, FAQ accordion, and strong CTA hierarchy.',
+  data: 'SKILL [Data Visualizer]: Include clean interactive SVG or Canvas charts with hover tooltips, dynamic filters, summary metrics, sample realistic dataset preloaded, and working CSV/JSON import or export.',
+  a11y: 'SKILL [Accessibility & Polish]: Use semantic HTML landmarks (header, main, nav, section), proper labels & ARIA attributes, full keyboard navigation (Tab, Enter, Escape), WCAG AA contrast, focus-visible rings, and prefers-reduced-motion support.',
+};
+
+function toggleSkill(skillKey) {
+  if (!SKILL_PROMPTS[skillKey]) return;
+  if (activeSkills.has(skillKey)) {
+    activeSkills.delete(skillKey);
+  } else {
+    activeSkills.add(skillKey);
+  }
+  renderSkillChips();
+}
+
+function setSkills(keys) {
+  activeSkills = new Set((keys || []).filter(k => Boolean(SKILL_PROMPTS[k])));
+  renderSkillChips();
+}
+
+function renderSkillChips() {
+  document.querySelectorAll('#skills-grid [data-skill]').forEach(btn => {
+    const active = activeSkills.has(btn.dataset.skill);
+    btn.classList.toggle('skill-chip-active', active);
+  });
+  const countEl = document.getElementById('skills-count');
+  if (countEl) countEl.textContent = activeSkills.size + ' active';
+}
 
 // ─── API Key ─────────────────────────────────
 function loadKey() {
@@ -524,7 +634,7 @@ function onKeyInput(v) {
 }
 function refreshKeyLabel(k) {
   const el = document.getElementById('key-status-label');
-  if (el) el.textContent = k ? '🔑 Key saved ✓' : 'Set API Key';
+  if (el) el.textContent = k ? 'Key saved ✓' : 'Set API Key';
 }
 function toggleKeyPanel() {
   const p = document.getElementById('key-panel');
@@ -545,39 +655,80 @@ function showLanding() {
   document.getElementById('page-landing').classList.remove('hidden');
   document.getElementById('page-builder').classList.add('hidden');
 }
-function usePrompt(text) {
+function usePrompt(text, skills) {
   document.getElementById('prompt-input').value = text;
+  if (Array.isArray(skills)) setSkills(skills);
 }
 function resetBuilder() {
   generatedCode = '';
-  history = [];
+  snapshots = [];
+  snapshotIndex = -1;
+  clearPreviewErrors();
   document.getElementById('prompt-input').value = '';
   document.getElementById('iterate-input').value = '';
+  document.getElementById('preview-frame').srcdoc = '';
+  document.getElementById('code-display').textContent = '';
   showState('empty');
   document.getElementById('btn-download').classList.add('hidden');
   document.getElementById('btn-copy').classList.add('hidden');
+  document.getElementById('btn-reload').classList.add('hidden');
   document.getElementById('section-iterate').classList.add('hidden');
+  document.getElementById('viewport-controls').classList.add('hidden');
+  document.getElementById('viewport-controls').classList.remove('flex');
+  updateVersionUI();
+  setPreviewHealth('Idle', 'text-gray-400');
 }
 
-// ─── Tabs ─────────────────────────────────────
+// ─── Tabs & Viewport ─────────────────────────
 function switchTab(tab) {
   currentTab = tab;
-  document.getElementById('tab-btn-preview').className = 'px-4 py-3 text-sm transition ' + (tab==='preview' ? 'tab-active' : 'tab-inactive');
-  document.getElementById('tab-btn-code').className    = 'px-4 py-3 text-sm transition ' + (tab==='code'    ? 'tab-active' : 'tab-inactive');
+  document.getElementById('tab-btn-preview').className = 'px-4 py-3 text-sm transition ' + (tab === 'preview' ? 'tab-active' : 'tab-inactive');
+  document.getElementById('tab-btn-code').className    = 'px-4 py-3 text-sm transition ' + (tab === 'code'    ? 'tab-active' : 'tab-inactive');
   if (generatedCode) {
     document.getElementById('pane-preview').classList.toggle('hidden', tab !== 'preview');
     document.getElementById('pane-code').classList.toggle('hidden',    tab !== 'code');
   }
 }
 
+function setViewport(vp) {
+  currentViewport = vp;
+  const frame = document.getElementById('preview-frame');
+  const pane = document.getElementById('pane-preview');
+  if (!frame || !pane) return;
+
+  if (vp === 'mobile') {
+    frame.style.width = '390px';
+    frame.style.height = '100%';
+    frame.classList.add('shadow-xl', 'rounded-xl', 'border', 'border-gray-300');
+    pane.classList.add('p-4');
+  } else if (vp === 'tablet') {
+    frame.style.width = '768px';
+    frame.style.height = '100%';
+    frame.classList.add('shadow-xl', 'rounded-xl', 'border', 'border-gray-300');
+    pane.classList.add('p-4');
+  } else {
+    frame.style.width = '100%';
+    frame.style.height = '100%';
+    frame.classList.remove('shadow-xl', 'rounded-xl', 'border', 'border-gray-300');
+    pane.classList.remove('p-4');
+  }
+
+  document.querySelectorAll('.vp-btn').forEach(btn => {
+    const active = btn.dataset.vp === vp;
+    btn.classList.toggle('vp-active', active);
+    btn.classList.toggle('text-gray-500', !active);
+  });
+}
+
 // ─── State helpers ───────────────────────────
 function showState(s) {
-  ['empty','loading'].forEach(id => {
+  ['empty', 'loading'].forEach(id => {
     document.getElementById('state-' + id).classList.toggle('hidden', id !== s);
   });
   document.getElementById('pane-preview').classList.add('hidden');
   document.getElementById('pane-code').classList.add('hidden');
 }
+
 function showResult() {
   document.getElementById('state-empty').classList.add('hidden');
   document.getElementById('state-loading').classList.add('hidden');
@@ -585,10 +736,239 @@ function showResult() {
   document.getElementById('pane-code').classList.toggle('hidden',    currentTab !== 'code');
   document.getElementById('btn-download').classList.remove('hidden');
   document.getElementById('btn-copy').classList.remove('hidden');
+  document.getElementById('btn-reload').classList.remove('hidden');
   document.getElementById('section-iterate').classList.remove('hidden');
+  const vp = document.getElementById('viewport-controls');
+  vp.classList.remove('hidden');
+  vp.classList.add('flex');
 }
 
-// ─── Generate ────────────────────────────────
+function setPreviewHealth(text, colorClass) {
+  const el = document.getElementById('preview-health');
+  if (!el) return;
+  el.textContent = text;
+  el.className = 'text-[11px] font-medium ' + (colorClass || 'text-gray-400');
+}
+
+// ─── Isolated Preview Runtime Shim ───────────
+// Injected ONLY into iframe srcdoc (never into downloaded/exported HTML).
+// 1. Provides an in-memory localStorage/sessionStorage shim inside opaque-origin
+//    sandbox="allow-scripts allow-forms allow-modals" so apps never crash with SecurityError.
+// 2. Forwards uncaught runtime errors & unhandled promise rejections to the parent for 1-click AI Auto-Fix.
+const PREVIEW_SHIM_SCRIPT = '<script id="__vibegen_preview_shim__">' +
+'(function(){' +
+  'function makeStorage(){' +
+    'var store=Object.create(null);' +
+    'var api={' +
+      'getItem:function(k){k=String(k);return Object.prototype.hasOwnProperty.call(store,k)?store[k]:null;},' +
+      'setItem:function(k,v){store[String(k)]=String(v);},' +
+      'removeItem:function(k){delete store[String(k)];},' +
+      'clear:function(){store=Object.create(null);},' +
+      'key:function(i){var ks=Object.keys(store);return (i>=0&&i<ks.length)?ks[i]:null;}' +
+    '};' +
+    'return new Proxy(api,{' +
+      'get:function(t,p){' +
+        'if(p==="length")return Object.keys(store).length;' +
+        'if(p in t)return typeof t[p]==="function"?t[p].bind(t):t[p];' +
+        'return Object.prototype.hasOwnProperty.call(store,String(p))?store[String(p)]:undefined;' +
+      '},' +
+      'set:function(t,p,v){' +
+        'if(p in t||p==="length")return false;' +
+        'store[String(p)]=String(v);return true;' +
+      '},' +
+      'deleteProperty:function(t,p){delete store[String(p)];return true;},' +
+      'ownKeys:function(){return Object.keys(store);},' +
+      'getOwnPropertyDescriptor:function(t,p){' +
+        'if(Object.prototype.hasOwnProperty.call(store,String(p))){' +
+          'return {enumerable:true,configurable:true,value:store[String(p)]};' +
+        '}' +
+        'return undefined;' +
+      '}' +
+    '});' +
+  '}' +
+  'var storageMode="native";' +
+  'try{' +
+    'var _ls=window.localStorage;_ls.setItem("__vg_t__","1");_ls.removeItem("__vg_t__");' +
+  '}catch(e){' +
+    'storageMode="memory-shim";' +
+    'var mLocal=makeStorage(),mSession=makeStorage();' +
+    'try{Object.defineProperty(window,"localStorage",{configurable:true,enumerable:true,get:function(){return mLocal;}});}catch(_){}' +
+    'try{Object.defineProperty(window,"sessionStorage",{configurable:true,enumerable:true,get:function(){return mSession;}});}catch(_){}' +
+  '}' +
+  'function post(payload){try{window.parent.postMessage(Object.assign({source:"vibegen-preview"},payload),"*");}catch(_){}}' +
+  'window.addEventListener("error",function(ev){' +
+    'var msg=(ev&&ev.message)||"Runtime error";' +
+    'var stack=(ev&&ev.error&&ev.error.stack)?String(ev.error.stack).slice(0,600):"";' +
+    'post({type:"runtime-error",message:String(msg),line:ev.lineno||0,col:ev.colno||0,stack:stack});' +
+  '});' +
+  'window.addEventListener("unhandledrejection",function(ev){' +
+    'var r=ev&&ev.reason;' +
+    'var msg=(r&&r.message)?r.message:String(r||"Unhandled promise rejection");' +
+    'var stack=(r&&r.stack)?String(r.stack).slice(0,600):"";' +
+    'post({type:"runtime-error",message:"UnhandledRejection: "+msg,line:0,col:0,stack:stack});' +
+  '});' +
+  'post({type:"preview-ready",storageMode:storageMode});' +
+'})();' +
+'<\/script>';
+
+function buildPreviewHtml(rawHtml) {
+  if (!rawHtml) return '';
+  if (/<head[^>]*>/i.test(rawHtml)) {
+    return rawHtml.replace(/<head[^>]*>/i, match => match + '\n' + PREVIEW_SHIM_SCRIPT);
+  }
+  if (/<html[^>]*>/i.test(rawHtml)) {
+    return rawHtml.replace(/<html[^>]*>/i, match => match + '\n<head>' + PREVIEW_SHIM_SCRIPT + '</head>');
+  }
+  return PREVIEW_SHIM_SCRIPT + '\n' + rawHtml;
+}
+
+function renderActiveCode(code) {
+  generatedCode = code;
+  clearPreviewErrors();
+  document.getElementById('code-display').textContent = code;
+  document.getElementById('preview-frame').srcdoc = buildPreviewHtml(code);
+  setPreviewHealth('Mounting preview…', 'text-indigo-600');
+  showResult();
+}
+
+function reloadPreview() {
+  if (!generatedCode) return;
+  clearPreviewErrors();
+  document.getElementById('preview-frame').srcdoc = buildPreviewHtml(generatedCode);
+  setPreviewHealth('Reloading…', 'text-indigo-600');
+}
+
+// ─── Preview postMessage listener ────────────
+window.addEventListener('message', event => {
+  const frame = document.getElementById('preview-frame');
+  if (!frame || event.source !== frame.contentWindow) return;
+  const data = event.data;
+  if (!data || data.source !== 'vibegen-preview') return;
+
+  if (data.type === 'preview-ready') {
+    if (previewErrors.length === 0) {
+      const label = data.storageMode === 'memory-shim'
+        ? '✓ Preview ready (in-memory storage active)'
+        : '✓ Preview ready';
+      setPreviewHealth(label, 'text-emerald-600');
+    }
+  } else if (data.type === 'runtime-error') {
+    const entry = {
+      message: String(data.message || 'Unknown runtime error'),
+      line: Number(data.line || 0),
+      col: Number(data.col || 0),
+      stack: String(data.stack || ''),
+    };
+    const key = entry.message + ':' + entry.line;
+    if (!previewErrors.some(e => (e.message + ':' + e.line) === key)) {
+      previewErrors.push(entry);
+    }
+    renderPreviewErrors();
+  }
+});
+
+function renderPreviewErrors() {
+  const bar = document.getElementById('runtime-error-bar');
+  const txt = document.getElementById('runtime-error-text');
+  if (!bar || !txt) return;
+  if (previewErrors.length === 0) {
+    bar.classList.add('hidden');
+    return;
+  }
+  const first = previewErrors[0];
+  const loc = first.line ? ` (line ${first.line})` : '';
+  const extra = previewErrors.length > 1 ? ` (+${previewErrors.length - 1} more)` : '';
+  txt.textContent = `Runtime error${loc}: ${first.message}${extra}`;
+  bar.classList.remove('hidden');
+  setPreviewHealth(`⚠️ ${previewErrors.length} runtime error${previewErrors.length > 1 ? 's' : ''}`, 'text-red-600');
+}
+
+function clearPreviewErrors() {
+  previewErrors = [];
+  const bar = document.getElementById('runtime-error-bar');
+  if (bar) bar.classList.add('hidden');
+}
+
+// ─── Version History (Undo / Redo) ───────────
+function pushSnapshot(code, label, model) {
+  // Discard any forward redo history if user branched from an earlier version
+  if (snapshotIndex < snapshots.length - 1) {
+    snapshots = snapshots.slice(0, snapshotIndex + 1);
+  }
+  snapshots.push({
+    code,
+    label: label || 'Generated',
+    model: model || document.getElementById('model-select').value,
+    skills: Array.from(activeSkills),
+    timestamp: Date.now(),
+  });
+  snapshotIndex = snapshots.length - 1;
+  updateVersionUI();
+}
+
+function updateVersionUI() {
+  const wrap = document.getElementById('version-controls');
+  const lbl = document.getElementById('version-label');
+  const btnUndo = document.getElementById('btn-undo');
+  const btnRedo = document.getElementById('btn-redo');
+  if (!wrap || !lbl) return;
+
+  if (snapshots.length === 0) {
+    wrap.classList.add('hidden');
+    wrap.classList.remove('flex');
+    return;
+  }
+  wrap.classList.remove('hidden');
+  wrap.classList.add('flex');
+  lbl.textContent = `v${snapshotIndex + 1}/${snapshots.length}`;
+  btnUndo.disabled = snapshotIndex <= 0;
+  btnRedo.disabled = snapshotIndex >= snapshots.length - 1;
+}
+
+function undoSnapshot() {
+  if (snapshotIndex <= 0) return;
+  snapshotIndex--;
+  renderActiveCode(snapshots[snapshotIndex].code);
+  updateVersionUI();
+}
+
+function redoSnapshot() {
+  if (snapshotIndex >= snapshots.length - 1) return;
+  snapshotIndex++;
+  renderActiveCode(snapshots[snapshotIndex].code);
+  updateVersionUI();
+}
+
+// ─── System Prompt Builder ───────────────────
+function buildSystemPrompt() {
+  const base = `You are an expert 2026 full-stack frontend engineer who vibe-codes production-quality, self-contained single-file web applications.
+
+When the user describes an app or requests changes, output a COMPLETE, self-contained single HTML file.
+
+CORE RULES:
+1. Output ONLY raw HTML — no markdown, no code fences, no explanations.
+2. Start with <!DOCTYPE html> and end with </html>.
+3. Include ALL CSS and JavaScript inline inside the file.
+4. Use Tailwind CSS via CDN: <script src="https://cdn.tailwindcss.com"><\/script>
+5. Design must be modern, cohesive, and polished with strong visual hierarchy, spacing, gradients, shadows, and smooth micro-interactions.
+6. ALL described features must be genuinely interactive and fully functional — no placeholder alerts or dead buttons.
+7. For client-side persistence, wrap localStorage access in safe try/catch helper functions with an in-memory fallback so the app works reliably in both isolated sandboxes and standalone browser tabs.
+8. Must be fully responsive across desktop, tablet, and mobile viewports.
+9. Handle empty states, invalid inputs, and edge cases gracefully with zero console errors.
+10. Pick an intentional, attractive color palette suited to the app's purpose.`;
+
+  if (activeSkills.size === 0) return base;
+  const skillLines = Array.from(activeSkills)
+    .map(k => SKILL_PROMPTS[k])
+    .filter(Boolean)
+    .join('\n- ');
+  return `${base}
+
+ACTIVE VIBE CODING SKILLS (follow all of these):
+- ${skillLines}`;
+}
+
+// ─── Generate / Iterate / Auto-Fix ───────────
 async function generateApp() {
   const prompt = document.getElementById('prompt-input').value.trim();
   if (!prompt) { alert('Please describe your app first!'); return; }
@@ -598,8 +978,8 @@ async function generateApp() {
     document.getElementById('key-input').focus();
     return;
   }
-  history = [{ role: 'user', content: prompt }];
-  await callClaude(key);
+  const messages = [{ role: 'user', content: prompt }];
+  await callClaude(key, messages, 'Initial build');
 }
 
 async function iterateApp() {
@@ -607,112 +987,194 @@ async function iterateApp() {
   if (!change || !generatedCode) return;
   const key = localStorage.getItem('af_key') || '';
   if (!key) { toggleKeyPanel(); return; }
-  history.push({ role: 'assistant', content: generatedCode });
-  history.push({ role: 'user', content: `Modify the app: ${change}\n\nReturn the complete updated HTML file only.` });
+  const messages = [
+    { role: 'user', content: 'Here is the current HTML application code:\n\n' + generatedCode },
+    { role: 'assistant', content: 'Understood. Tell me what you want to change or add, and I will return the complete updated HTML file.' },
+    { role: 'user', content: `Modify the current app with the following request:
+${change}
+
+Preserve all existing working features unless asked to change them. Return ONLY the complete updated HTML file.` },
+  ];
   document.getElementById('iterate-input').value = '';
-  await callClaude(key);
+  await callClaude(key, messages, 'Edit: ' + change.slice(0, 32));
+}
+
+async function autoFixErrors() {
+  if (!generatedCode || previewErrors.length === 0) return;
+  const key = localStorage.getItem('af_key') || '';
+  if (!key) { toggleKeyPanel(); return; }
+  const errSummary = previewErrors.map((e, idx) =>
+    `${idx + 1}. ${e.message}${e.line ? ' (line ' + e.line + ')' : ''}${e.stack ? '\nStack: ' + e.stack : ''}`
+  ).join('\n');
+  const messages = [
+    { role: 'user', content: 'Here is the current HTML application code:\n\n' + generatedCode },
+    { role: 'assistant', content: 'Understood. Share the runtime error details and I will return the fixed HTML file.' },
+    { role: 'user', content: `The app threw the following runtime error(s) in the browser preview:
+${errSummary}
+
+Fix the root cause cleanly while preserving all features. Return ONLY the complete fixed HTML file.` },
+  ];
+  await callClaude(key, messages, 'AI Auto-Fix');
 }
 
 // ─── Loading animation ───────────────────────
 const loadingSteps = [
-  ['Planning your app…',    'Thinking about features & layout'],
-  ['Building structure…',   'Writing HTML & components'],
-  ['Styling with CSS…',     'Making it look beautiful'],
-  ['Adding logic…',         'Wiring up JavaScript'],
-  ['Finishing touches…',    'Almost ready!'],
+  ['Planning your app…',    'Applying active vibe-coding skills'],
+  ['Building structure…',   'Writing semantic HTML & layout'],
+  ['Styling interface…',    'Crafting responsive Tailwind UI'],
+  ['Wiring up logic…',      'Implementing interactive state'],
+  ['Polishing details…',    'Finalizing standalone HTML'],
 ];
 let loadingTimer = null;
+let loadingStartedAt = 0;
+
 function startLoadingAnim() {
   let i = 0;
+  loadingStartedAt = Date.now();
   const t = document.getElementById('loading-title');
   const s = document.getElementById('loading-sub');
+  const st = document.getElementById('loading-stats');
   t.textContent = loadingSteps[0][0];
   s.textContent = loadingSteps[0][1];
+  st.textContent = 'Connecting to Claude…';
   loadingTimer = setInterval(() => {
     i = Math.min(i + 1, loadingSteps.length - 1);
     t.textContent = loadingSteps[i][0];
     s.textContent = loadingSteps[i][1];
   }, 2200);
 }
+function updateLoadingStats(chars) {
+  const st = document.getElementById('loading-stats');
+  if (!st) return;
+  const secs = ((Date.now() - loadingStartedAt) / 1000).toFixed(1);
+  st.textContent = `Streaming code… ${chars.toLocaleString()} chars · ${secs}s`;
+}
 function stopLoadingAnim() {
   clearInterval(loadingTimer);
 }
 
+// ─── SSE / JSON Response Reader ──────────────
+async function readClaudeResponse(res) {
+  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+
+  // Streaming SSE path
+  if (res.ok && contentType.includes('text/event-stream') && res.body) {
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let fullText = '';
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const events = buffer.split('\n\n');
+      buffer = events.pop() || '';
+
+      for (const evt of events) {
+        const dataLines = evt
+          .split('\n')
+          .filter(line => line.startsWith('data:'))
+          .map(line => line.slice(5).trim());
+        if (!dataLines.length) continue;
+        const payloadStr = dataLines.join('\n');
+        if (payloadStr === '[DONE]') continue;
+        let parsed;
+        try { parsed = JSON.parse(payloadStr); } catch { continue; }
+        if (parsed.type === 'content_block_delta' && parsed.delta && parsed.delta.type === 'text_delta') {
+          fullText += parsed.delta.text || '';
+          updateLoadingStats(fullText.length);
+        } else if (parsed.type === 'error' && parsed.error) {
+          throw new Error(parsed.error.message || 'Streaming error from Claude');
+        }
+      }
+    }
+    return fullText;
+  }
+
+  // Standard JSON fallback path
+  const text = await res.text();
+  let data;
+  try { data = JSON.parse(text); }
+  catch { throw new Error(`Server error (HTTP ${res.status}). Please try again.`); }
+
+  if (!res.ok || data.error) {
+    const msg = data.error?.message || `HTTP ${res.status}`;
+    if (res.status === 401 || msg.includes('authentication') || msg.includes('API key')) {
+      throw new Error('Invalid API key. Please check your Claude API key.');
+    }
+    if (res.status === 429) throw new Error('Rate limit reached. Please wait and try again.');
+    throw new Error(msg);
+  }
+
+  return (data.content && data.content[0] && data.content[0].text) ? data.content[0].text : '';
+}
+
+function cleanGeneratedHtml(raw) {
+  let code = String(raw || '').trim();
+  code = code.replace(/^```[\w-]*\n?/, '').replace(/\n?```$/, '').trim();
+  return code;
+}
+
 // ─── Core API call ───────────────────────────
-const SYSTEM = `You are an expert web developer who creates beautiful, fully-functional web applications.
-
-When the user describes an app, generate a COMPLETE, self-contained single HTML file.
-
-RULES:
-1. Output ONLY the HTML — no markdown, no code fences, no explanations.
-2. Start with <!DOCTYPE html> and end with </html>.
-3. Include ALL CSS and JavaScript inline in the file.
-4. Use Tailwind CSS via CDN: <script src="https://cdn.tailwindcss.com"><\/script>
-5. Design must be modern, beautiful, and professional. Use gradients, shadows, transitions.
-6. ALL described features must work correctly.
-7. Use localStorage for data persistence.
-8. Must be fully mobile-responsive.
-9. Include smooth animations and micro-interactions.
-10. Handle empty states gracefully.
-11. Pick a cohesive, attractive color scheme suitable for the app type.`;
-
-async function callClaude(key) {
+async function callClaude(key, messages, snapshotLabel) {
   showState('loading');
   startLoadingAnim();
 
-  const btn = document.getElementById('btn-generate');
-  btn.disabled = true;
-  btn.textContent = '⏳ Generating…';
+  const btnGen = document.getElementById('btn-generate');
+  const btnIter = document.getElementById('btn-iterate');
+  const btnFix = document.getElementById('btn-autofix');
+  [btnGen, btnIter, btnFix].forEach(b => { if (b) b.disabled = true; });
+  btnGen.textContent = '⏳ Generating…';
 
   const model = document.getElementById('model-select').value;
+  const system = buildSystemPrompt();
 
   try {
     const res = await fetch('/api/generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, apiKey: key, messages: history, system: SYSTEM }),
+      body: JSON.stringify({ model, apiKey: key, messages, system, stream: true }),
     });
 
-    // Safely parse — guard against empty/non-JSON responses (e.g. timeout)
-    const text = await res.text();
-    let data;
-    try { data = JSON.parse(text); }
-    catch { throw new Error(`Server error (HTTP ${res.status}). Please try again.`); }
+    const rawText = await readClaudeResponse(res);
+    const code = cleanGeneratedHtml(rawText);
+    if (!code) throw new Error('Claude returned an empty response. Please try again.');
 
-    if (!res.ok || data.error) {
-      const msg = data.error?.message || `HTTP ${res.status}`;
-      if (res.status === 401 || msg.includes('authentication') || msg.includes('API key')) {
-        throw new Error('Invalid API key. Please check your Claude API key.');
-      }
-      if (res.status === 429) throw new Error('Rate limit reached. Please wait and try again.');
-      throw new Error(msg);
-    }
-
-    let code = data.content[0].text.trim();
-    code = code.replace(/^```[\w]*\n?/, '').replace(/\n?```$/, '').trim();
-
-    generatedCode = code;
-    document.getElementById('code-display').textContent = code;
-    document.getElementById('preview-frame').srcdoc = code;
-    showResult();
+    pushSnapshot(code, snapshotLabel, model);
+    renderActiveCode(code);
 
   } catch (err) {
-    showState('empty');
+    if (generatedCode) {
+      showResult();
+    } else {
+      showState('empty');
+    }
     alert('Error: ' + err.message);
   } finally {
     stopLoadingAnim();
-    btn.disabled = false;
-    btn.textContent = '⚡ Generate App';
+    [btnGen, btnIter, btnFix].forEach(b => { if (b) b.disabled = false; });
+    btnGen.textContent = '⚡ Generate App';
   }
 }
 
 // ─── Actions ─────────────────────────────────
+function withAttributionBadge(html) {
+  const badge = '\n<!-- Built with VibeGen (https://vibegen.dev) — remove anytime -->\n' +
+    '<a href="https://vibegen.dev/?utm_source=exported_app&utm_medium=badge" target="_blank" rel="noopener noreferrer" ' +
+    'style="position:fixed;bottom:12px;right:12px;z-index:2147483647;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:9999px;background:#111827;color:#fff;font:600 11px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.18);opacity:.9">' +
+    '⚡ Built with VibeGen</a>\n';
+  return /<\/body>/i.test(html) ? html.replace(/<\/body>/i, badge + '</body>') : html + badge;
+}
+
 function downloadApp() {
   if (!generatedCode) return;
   const slug = (document.getElementById('prompt-input').value || 'app')
     .toLowerCase().split(/\s+/).slice(0, 4).join('-').replace(/[^a-z0-9-]/g, '');
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([generatedCode], { type: 'text/html' }));
+  // Exports clean standalone HTML WITHOUT the preview-only shim, with a removable VibeGen attribution badge
+  const exportHtml = withAttributionBadge(generatedCode);
+  a.href = URL.createObjectURL(new Blob([exportHtml], { type: 'text/html' }));
   a.download = (slug || 'vibegen-app') + '.html';
   a.click();
 }
@@ -729,12 +1191,14 @@ function copyCode() {
 document.querySelectorAll('.example-chip').forEach(chip => {
   chip.addEventListener('click', () => {
     showBuilder();
-    setTimeout(() => usePrompt(chip.dataset.prompt), 80);
+    const skills = chip.dataset.skills ? chip.dataset.skills.split(',') : [];
+    setTimeout(() => usePrompt(chip.dataset.prompt, skills), 80);
   });
 });
 
 // ─── Init ────────────────────────────────────
 loadKey();
+renderSkillChips();
 </script>
 </body>
 </html>
